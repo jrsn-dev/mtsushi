@@ -27,33 +27,47 @@ const pieces: Piece[] = [
 
 export default function SushiRail() {
   return (
-    <aside className="sushi-rail" id="sushiRail" aria-hidden="true">
+    <aside className="sushi-rail" id="sushiRail" aria-hidden="true" style={{ overflow: "visible" }}>
       <div className="sushi-stage" id="sushiStage">
-        {pieces.map((piece) => (
+        {["left", "right"].map((edge, side) => (
           <div
-            key={piece.img + piece.start}
-            className="sushi-piece"
-            data-x={piece.x}
-            data-start={piece.start}
-            data-speed={piece.speed}
-            data-rot={piece.rot}
+            key={edge}
             style={{
-              "--size": `${piece.size}px`,
-              aspectRatio: `${piece.width} / ${piece.height}`,
-              zIndex: piece.z,
-              transform: `translate(min(calc(var(--rail-w) * ${piece.x / 100} - 50%), calc(var(--rail-w) - ${(1 + Math.abs(Math.cos(piece.rot * Math.PI / 180)) + Math.abs(Math.sin(piece.rot * Math.PI / 180)) * piece.height / piece.width) * 50}% - 6px)), calc(${piece.start * 100}vh - 50%)) rotate(${piece.rot}deg)`,
-            } as CSSProperties}
+              position: "absolute",
+              insetBlock: 0,
+              left: side === 0 ? 0 : "calc(100vw - var(--rail-w))",
+              width: "var(--rail-w)",
+              overflow: "hidden",
+              transform: side === 1 ? "scaleX(-1)" : undefined,
+            }}
           >
-            <div className="sushi-piece__inner">
-              <img
-                src={`/assets/img/${piece.img}`}
-                width={piece.width}
-                height={piece.height}
-                alt=""
-                loading={piece.eager ? "eager" : "lazy"}
-                decoding="async"
-              />
-            </div>
+            {pieces.filter((_, index) => index % 2 === side).map((piece) => (
+              <div
+                key={piece.img + piece.start}
+                className="sushi-piece"
+                data-x={piece.x}
+                data-start={piece.start}
+                data-speed={piece.speed}
+                data-rot={piece.rot}
+                style={{
+                  "--size": `${piece.size}px`,
+                  aspectRatio: `${piece.width} / ${piece.height}`,
+                  zIndex: piece.z,
+                  transform: `translate(min(calc(var(--rail-w) * ${piece.x / 100} - 50%), calc(var(--rail-w) - ${(1 + Math.abs(Math.cos(piece.rot * Math.PI / 180)) + Math.abs(Math.sin(piece.rot * Math.PI / 180)) * piece.height / piece.width) * 50}% - 6px)), calc(${piece.start * 100}vh - 50%)) rotate(${piece.rot}deg)`,
+                } as CSSProperties}
+              >
+                <div className="sushi-piece__inner" style={{ transform: side === 1 ? "scaleX(-1)" : undefined }}>
+                  <img
+                    src={`/assets/img/${piece.img}`}
+                    width={piece.width}
+                    height={piece.height}
+                    alt=""
+                    loading={piece.eager ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         ))}
       </div>
