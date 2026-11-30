@@ -8,7 +8,8 @@
 }
 .ribbon {
   position: absolute; z-index: -1; pointer-events: none;
-  width: 100vw; height: 65%; left: calc(0px - var(--home-content-start, 0px)); bottom: 0;
+  width: 100vw; height: 65%; left: 50%; bottom: 0;
+  transform: translateX(-50%);
   opacity: .72;
 }
 .card.card {

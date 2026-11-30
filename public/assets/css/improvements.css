@@ -218,6 +218,7 @@ body:has(main#site.site) {
   --home-w: 70vw;
   --home-gutter: calc((100vw - var(--home-w)) / 2);
   --nav-w: var(--home-w);
+  overflow-x: clip;
 }
 main#site.site {
   position: relative;
@@ -227,9 +228,9 @@ main#site.site {
   max-width: none;
   margin-inline: auto;
   padding: 0;
-  overflow-x: clip;
   background: transparent;
 }
+main#site.site .home-content > :not(#delivery) { overflow-x: clip; }
 .home-content { min-width: 0; width: 100%; }
 body:has(main#site.site) .page-progress { right: var(--home-gutter); }
 main#site.site :is(.section__inner, .ticker__window) {
