@@ -20,8 +20,7 @@ export default function Hero() {
 
         <p className="hero__lead hero-fade">
           Peixes selecionados, técnica japonesa e um olhar contemporâneo. Cada peça
-          é criada à mão para transformar o seu jantar em uma experiência que fica
-          na memória.
+          é criada à mão.
         </p>
 
         <div className="hero__actions hero-fade">
@@ -36,44 +35,44 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="hero__features hero-fade">
-          <div className="feature">
-            <span className="feature__icon">
-              <Fish aria-hidden="true" />
-            </span>
-            <div>
-              <strong>Peixes frescos</strong>
-              <span>Seleção diária</span>
-            </div>
-          </div>
-          <div className="feature">
-            <span className="feature__icon">
-              <Leaf aria-hidden="true" />
-            </span>
-            <div>
-              <strong>Ingredientes premium</strong>
-              <span>Origem cuidadosa</span>
-            </div>
-          </div>
-          <div className="feature">
-            <span className="feature__icon">
-              <ChefHat aria-hidden="true" />
-            </span>
-            <div>
-              <strong>Chefs especializados</strong>
-              <span>Técnica japonesa</span>
-            </div>
+      </div>
+
+      <img
+        className="hero__platter"
+        src="/assets/img/hero-sushi-platter.webp"
+        alt="Combinado de nigiri, sashimi e maki servido sobre pedra escura"
+        width={846}
+        height={571}
+        fetchPriority="high"
+        decoding="async"
+      />
+
+      <div className="hero__features hero-fade">
+        <div className="feature">
+          <span className="feature__icon">
+            <Fish aria-hidden="true" />
+          </span>
+          <div>
+            <strong>Peixes frescos</strong>
           </div>
         </div>
-
-        <div className="hero__meta hero-fade">
-          <div className="hero__scroll">
-            <span className="scroll-line" />
-            role para descobrir
+        <div className="feature">
+          <span className="feature__icon">
+            <Leaf aria-hidden="true" />
+          </span>
+          <div>
+            <strong>Ingredientes premium</strong>
+          </div>
+        </div>
+        <div className="feature">
+          <span className="feature__icon">
+            <ChefHat aria-hidden="true" />
+          </span>
+          <div>
+            <strong>Chefs especializados</strong>
           </div>
         </div>
       </div>
-      <img className="hero__brand-static" src="/images/mt-sushi-logo-stacked-static.svg" alt="MT Sushi Arte" width={1084} height={600} decoding="async" />
     </section>
   );
 }
