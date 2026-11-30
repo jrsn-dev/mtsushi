@@ -23,6 +23,12 @@ const pieces: Piece[] = [
   { img: "uramaki-tobiko.webp", width: 900, height: 900, alt: "Uramaki com tobiko", x: 24, start: 0.58, speed: 0.74, rot: -14, size: 210, z: 4 },
   { img: "hot-roll.webp", width: 600, height: 600, alt: "Hot rolls", x: 75, start: 0.67, speed: 0.9, rot: 12, size: 250, z: 5 },
   { img: "ebi-nigiri.webp", width: 500, height: 500, alt: "Nigiri de camarão", x: 46, start: 0.82, speed: 0.61, rot: -18, size: 210, z: 4 },
+  { img: "chopsticks.webp", width: 1600, height: 1280, alt: "Par de hashis", x: 46, start: 0.19, speed: 0.64, rot: -26, size: 260, z: 4 },
+  { img: "hot-roll.webp", width: 600, height: 600, alt: "Hot rolls", x: 57, start: 0.41, speed: 0.78, rot: -16, size: 155, z: 5 },
+  { img: "sesame.png", width: 100, height: 60, alt: "Gergelim", x: 32, start: 0.36, speed: 0.9, rot: 22, size: 37, z: 3 },
+  { img: "nigiri-salmon.webp", width: 717, height: 475, alt: "Nigiri de salmão", x: 55, start: 0.72, speed: 0.59, rot: 15, size: 175, z: 5 },
+  { img: "maki-salmon.webp", width: 900, height: 883, alt: "Maki de salmão", x: 42, start: 0.87, speed: 0.77, rot: -9, size: 150, z: 5 },
+  { img: "chive-ring.png", width: 433, height: 433, alt: "Anel de cebolinha", x: 30, start: 0.94, speed: 0.86, rot: 19, size: 42, z: 3 },
 ];
 
 export default function SushiRail() {
