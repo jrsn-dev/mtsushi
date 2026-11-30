@@ -66,7 +66,7 @@ export default function MobileMenu() {
         <a href="/cardapio" onClick={closePanels}>
           <span>02</span>Cardápio
         </a>
-        <a href="#combos" onClick={closePanels}>
+        <a href="/cardapio?categoria=combos" onClick={closePanels}>
           <span>03</span>Combos
         </a>
         <a href="#arte" onClick={closePanels}>
