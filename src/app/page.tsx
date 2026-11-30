@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <StoreProvider>
       <link rel="stylesheet" precedence="home" href="/assets/css/style.css?v=4" />
-      <link rel="stylesheet" precedence="home" href="/assets/css/improvements.css?v=31" />
+      <link rel="stylesheet" precedence="home" href="/assets/css/improvements.css?v=32" />
       <a className="skip-link" href="#inicio">
         Pular para o conteúdo
       </a>
@@ -31,7 +31,6 @@ export default function Home() {
       <SushiRail />
 
       <main className="site" id="site">
-        <div className="home-spacer" aria-hidden="true" />
         <div className="home-content">
           <Hero />
           <Categories />
