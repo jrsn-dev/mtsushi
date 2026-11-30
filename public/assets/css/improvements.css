@@ -373,9 +373,6 @@ main#site.site .hero__platter {
   display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 94%, transparent),
-              linear-gradient(to bottom, transparent, #000 9%, #000 90%, transparent);
-  mask-composite: intersect;
 }
 main#site.site .hero__features {
   position: relative;

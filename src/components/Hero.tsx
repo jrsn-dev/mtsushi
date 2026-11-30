@@ -41,8 +41,8 @@ export default function Hero() {
         className="hero__platter"
         src="/assets/img/hero-sushi-platter.webp"
         alt="Combinado de nigiri, sashimi e maki servido sobre pedra escura"
-        width={846}
-        height={571}
+        width={1200}
+        height={800}
         fetchPriority="high"
         decoding="async"
       />
