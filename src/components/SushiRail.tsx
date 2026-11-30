@@ -41,7 +41,7 @@ export default function SushiRail() {
             style={{
               position: "absolute",
               insetBlock: 0,
-              left: side === 0 ? 0 : "calc(var(--home-w) - var(--rail-w))",
+              left: side === 0 ? 0 : "calc(100vw - var(--rail-w))",
               width: "var(--rail-w)",
               overflow: "hidden",
               transform: side === 1 ? "scaleX(-1)" : undefined,

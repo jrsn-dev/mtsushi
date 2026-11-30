@@ -406,8 +406,8 @@ body:has(main#site.site) .navbar .navbar__logo {
   body:has(main#site.site) .navbar .navbar__logo { width: clamp(88px, 27vw, 120px); }
 }
 
-/* Keep both sushi lanes within the homepage edges. */
-body:has(main#site.site) .sushi-rail { --rail-w: 14vw; left: var(--home-gutter); width: var(--rail-w); }
+/* The decorative sushi lanes extend to the viewport edges. */
+body:has(main#site.site) .sushi-rail { --rail-w: 20vw; left: 0; width: var(--rail-w); }
 body:has(main#site.site) .sushi-piece {
   width: var(--size);
   transform-origin: center;
@@ -418,7 +418,7 @@ body:has(main#site.site) .sushi-piece img { display: block; width: 100%; height:
   body:has(main#site.site) .sushi-rail { --rail-w: 14vw; opacity: .45; }
 }
 @media (max-width: 900px) {
-  body:has(main#site.site) .sushi-rail { --rail-w: 10vw; opacity: .24; }
+  body:has(main#site.site) .sushi-rail { --rail-w: 18vw; opacity: .34; }
   body:has(main#site.site) .sushi-piece { width: calc(var(--size) * .72); }
 }
 
