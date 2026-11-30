@@ -455,3 +455,84 @@ body:has(main#site.site) .home-navbar-frame > .navbar { transform: none !importa
 body:has(main#site.site) :is(.overlay,.mobile-menu,.search-panel,.cart-drawer):not(.is-open) { visibility: hidden !important; pointer-events: none !important; opacity: 0 !important; }
 body:has(main#site.site) .noise { display: none; }
 body:has(main#site.site) .sushi-rail { z-index: 1; }
+
+/* Center the category grid between equal page gutters. */
+main#site.site #cardapio.categories {
+  width: var(--home-w);
+  margin-inline-start: calc(-1 * var(--home-empty));
+  padding-block: clamp(56px, 7vw, 120px);
+}
+main#site.site #cardapio .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(18px, 2vw, 32px);
+  padding-bottom: clamp(16px, 2vw, 26px);
+  border-bottom: 1px solid #ff173999;
+}
+main#site.site #cardapio .section-head h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 5rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+}
+main#site.site #cardapio .section-head__note {
+  max-width: 30rem;
+  margin: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid #ff1739;
+  color: #f4ecdf;
+  text-align: left;
+  font-size: clamp(.9rem, 1.2vw, 1.2rem);
+}
+main#site.site #cardapio .cat-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+main#site.site #cardapio .cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #f4ecdf36;
+  border-radius: 0;
+  background: #090808;
+  text-align: left;
+  transition: border-color .2s ease;
+}
+main#site.site #cardapio .cat-card:is(:hover, :focus-visible) { border-color: #ff1739; }
+main#site.site #cardapio .cat-card:focus-visible { outline: 2px solid #ff1739; outline-offset: 2px; }
+main#site.site #cardapio .cat-card__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+}
+main#site.site #cardapio .cat-card__caption {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  padding: .65rem clamp(.45rem, .85vw, 1rem);
+  border-top: 1px solid #f4ecdf26;
+}
+main#site.site #cardapio .cat-card__title {
+  font-size: clamp(.68rem, .95vw, 1.05rem);
+  font-weight: 650;
+}
+main#site.site #cardapio .cat-card__caption svg { flex: none; color: #ff1739; }
+@media (max-width: 900px) {
+  main#site.site #cardapio .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  main#site.site #cardapio .section-head { flex-direction: column; align-items: flex-start; }
+  main#site.site #cardapio .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main#site.site #cardapio .cat-card__title { font-size: .75rem; }
+}

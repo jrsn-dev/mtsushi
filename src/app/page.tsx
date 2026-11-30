@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <StoreProvider>
       <link rel="stylesheet" precedence="home" href="/assets/css/style.css?v=4" />
-      <link rel="stylesheet" precedence="home" href="/assets/css/improvements.css?v=30" />
+      <link rel="stylesheet" precedence="home" href="/assets/css/improvements.css?v=31" />
       <a className="skip-link" href="#inicio">
         Pular para o conteúdo
       </a>
