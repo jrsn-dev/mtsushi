@@ -525,3 +525,46 @@ main#site.site #cardapio .cat-card__caption svg { flex: none; color: #ff1739; }
   main#site.site #cardapio .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   main#site.site #cardapio .cat-card__title { font-size: .75rem; }
 }
+
+/* Two-tone illustrations and dividers for the homepage benefits. */
+main#site.site .hero__features {
+  gap: 0;
+  border-top-color: #a52b42;
+  padding-top: clamp(20px, 2.2vw, 38px);
+}
+main#site.site .hero__features .feature {
+  min-width: 0;
+  gap: clamp(6px, 1vw, 18px);
+  padding-inline: clamp(5px, 1vw, 16px);
+}
+main#site.site .hero__features .feature__icon,
+main#site.site .hero__features .feature__icon svg {
+  width: clamp(44px, 5vw, 80px);
+  height: auto;
+  flex: none;
+  color: #f4ecdf;
+}
+main#site.site .hero__features .feature__icon-accent { stroke: #e6193e; }
+main#site.site .hero__features .feature strong {
+  color: #f4ecdf;
+  font-size: clamp(.67rem, 1.15vw, 1.12rem);
+  line-height: 1.25;
+  letter-spacing: .045em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  main#site.site .hero__features .feature { flex-direction: column; text-align: center; }
+}
+@media (max-width: 480px) {
+  main#site.site .hero__features { grid-template-columns: minmax(0, 1fr); }
+  main#site.site .hero__features .feature {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding-block: .55rem;
+  }
+  main#site.site .hero__features .feature + .feature {
+    border-inline-start: 0;
+    border-top: 1px solid #f4ecdf35;
+  }
+}
