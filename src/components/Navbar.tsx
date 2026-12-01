@@ -10,10 +10,6 @@ export default function Navbar() {
   return (
     <div className="home-navbar-frame">
     <header className="navbar" id="navbar">
-      <a className="brand brand--original" href="#inicio" aria-label="MTSUSHI ARTE — início">
-        <img className="navbar__logo" src="/images/mt-sushi-logo-static.svg" width={1575} height={401} alt="MTSUSHI ARTE" decoding="async" />
-      </a>
-
       <nav className="nav-links" aria-label="Navegação principal">
         <a className="nav-link is-active" href="#inicio">
           Início
