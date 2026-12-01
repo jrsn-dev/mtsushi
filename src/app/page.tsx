@@ -21,9 +21,6 @@ export default function Home() {
       </a>
 
       <div className="noise" aria-hidden="true" />
-      <div className="page-progress" aria-hidden="true">
-        <span className="page-progress__bar" />
-      </div>
 
       <Navbar />
       <MobileMenu />
@@ -42,7 +39,7 @@ export default function Home() {
       </main>
 
       <Overlays />
-      <Script src="/assets/js/home-safe.js?v=6" strategy="afterInteractive" />
+      <Script src="/assets/js/home-safe.js?v=7" strategy="afterInteractive" />
     </StoreProvider>
   );
 }

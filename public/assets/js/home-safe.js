@@ -6,7 +6,6 @@
   document.body.classList.remove("is-loading");
   const navbar = document.getElementById("navbar");
   const stage = document.getElementById("sushiStage");
-  const progress = document.querySelector(".page-progress__bar");
   const hero = document.getElementById("inicio");
   let logoY = 0, logoTravel = 0;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -71,7 +70,6 @@
   function updateNavigation() {
     const scroll = window.scrollY;
     navbar?.classList.toggle("is-scrolled", scroll > 40);
-    if (progress) progress.style.transform = "scaleY(" + Math.min(1, scroll / Math.max(1, doc.scrollHeight - window.innerHeight)) + ")";
     let active = targets[0];
     for (const item of targets) if (item.section.getBoundingClientRect().top <= window.innerHeight * .45) active = item;
     for (const item of targets) item.link.classList.toggle("is-active", item === active);
