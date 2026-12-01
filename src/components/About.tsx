@@ -10,17 +10,28 @@ export default function About() {
           <h2 id="arte-title">Tradição que se sente.<br /><em>Arte</em> que se prova.</h2>
           <p className={styles.description}>Mais que sushi, uma experiência japonesa autêntica, com ingredientes selecionados e preparo artesanal.</p>
         </div>
-        <div className={styles.visual} aria-hidden="true">
-          <svg className={styles.enso} viewBox="0 0 400 400" fill="none">
-            <circle cx="200" cy="200" r="161" stroke="#850e17" strokeWidth="30" strokeDasharray="850 162" transform="rotate(32 200 200)" opacity=".5" />
-            <circle cx="200" cy="200" r="177" stroke="#a61922" strokeWidth="2" strokeDasharray="430 680" transform="rotate(160 200 200)" opacity=".6" />
-          </svg>
-          <img className={styles.food} src="/images/editorial-chopsticks.webp" alt="" width={554} height={312} loading="lazy" decoding="async" />
-        </div>
-        <a className={styles.cta} href="/cardapio">Conheça nossas criações <ArrowRight size={22} aria-hidden="true" /></a>
+
+        <img
+          className={styles.food}
+          src="/images/tradicao-sushi.png"
+          alt=""
+          width={1672}
+          height={941}
+          loading="lazy"
+          decoding="async"
+        />
+
+        <details className={styles.story}>
+          <summary className={styles.cta}>Conheça nossa história <ArrowRight size={24} aria-hidden="true" /></summary>
+          <p>O MTSUSHI ARTE nasceu da vontade de tratar cada peça como uma obra. Com arroz no ponto exato, cortes precisos e ingredientes selecionados, nossa cozinha combina a tradição japonesa com criações autorais.</p>
+        </details>
+
         <dl className={styles.stats}>
-          {[["40", "+", "Criações autorais"], ["100", "%", "Preparado na hora"]].map(([value, unit, label]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}<sup>{unit}</sup></dd></div>
+          {[
+            ["40", "+", "Criações autorais"],
+            ["100", "%", "Preparado na hora"],
+          ].map(([value, unit, label]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}<span>{unit}</span></dd></div>
           ))}
         </dl>
       </div>
