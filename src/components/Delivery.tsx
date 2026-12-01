@@ -1,4 +1,4 @@
-import { ArrowRight, Bike, CalendarDays, ChefHat, MapPin, MessageCircle, Package } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin, MessageCircle } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
 import styles from "./Delivery.module.css";
 
@@ -13,29 +13,23 @@ export default function Delivery() {
       </div>
 
       <div className={styles.content}>
-        <p className={styles.eyebrow}>Delivery MTSUSHI ARTE</p>
+        <p className={styles.eyebrow}>Delivery</p>
         <h2 className={styles.title} id="delivery-title">A arte chega <em>até você.</em></h2>
         <p className={styles.lead}>Peças artesanais, embaladas com cuidado e entregues na sua casa.</p>
 
-        <ul className={styles.benefits} aria-label="Benefícios da entrega">
-          <li><Bike aria-hidden="true" /><span>Entrega<br />rápida</span></li>
-          <li><ChefHat aria-hidden="true" /><span>Qualidade<br />artesanal</span></li>
-          <li><Package aria-hidden="true" /><span>Embalagem<br />segura</span></li>
-        </ul>
+        <a className={styles.order} href={whatsappLink("Olá! Quero pedir no MTSUSHI ARTE.")} target="_blank" rel="noopener noreferrer">
+          <MessageCircle aria-hidden="true" />
+          <span>Pedir no WhatsApp</span>
+          <ArrowRight aria-hidden="true" />
+        </a>
 
-        <div className={styles.actions}>
-          <a className={styles.order} href={whatsappLink("Olá! Quero pedir no MTSUSHI ARTE.")} target="_blank" rel="noopener noreferrer">
-            <MessageCircle aria-hidden="true" />
-            <span>Pedir no WhatsApp</span>
-            <ArrowRight aria-hidden="true" />
-          </a>
+        <div className={styles.meta}>
           <a className={styles.location} href={whatsappLink("Olá! Gostaria de consultar a entrega para minha região em Jacarezinho.")} target="_blank" rel="noopener noreferrer">
             <MapPin aria-hidden="true" />
-            <span>Delivery em {site.address.city}</span>
+            <span>Entrega em {site.address.city}</span>
           </a>
+          <p className={styles.hours}><CalendarDays aria-hidden="true" /><span>Segunda a sexta, das 18h às 23h</span></p>
         </div>
-
-        <p className={styles.hours}><CalendarDays aria-hidden="true" /><span>Segunda a sexta, das 18h às 23h</span></p>
       </div>
     </section>
   );
