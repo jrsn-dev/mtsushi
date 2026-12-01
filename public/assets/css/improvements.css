@@ -616,3 +616,9 @@ main#site.site #delivery .delivery__actions .btn{background:#080808;border-color
 @media(max-width:1100px){body:has(main#site.site){--home-w:88vw;}body:has(main#site.site) .navbar .nav-links{display:none;}body:has(main#site.site) .navbar .menu-toggle{display:flex;}}
 @media(max-width:700px){body:has(main#site.site){--home-w:92vw;}body:has(main#site.site) .home-navbar-frame > .navbar{height:64px;gap:6px;}body:has(main#site.site) .navbar .nav-cta{display:none;}main#site.site .hero{padding:100px 0 40px;min-height:0;gap:16px;}main#site.site .hero__title{font-size:clamp(18px,5vw,28px);margin:0;}main#site.site .hero::before{width:96%;}main#site.site .hero__platter{width:100%;margin-top:45px;}main#site.site .hero__lead{grid-row:3;max-width:34ch;justify-self:center;text-align:center;}main#site.site .hero__actions{grid-row:4;flex-direction:row;flex-wrap:wrap;justify-content:center;}main#site.site .hero__features{grid-row:5;width:100%;flex-direction:row;justify-content:space-between;gap:8px;padding:14px;}main#site.site .hero__features .feature{flex:1;text-align:center;justify-content:center;}main#site.site #arte > .section__inner{display:block;}body:has(main#site.site) .sushi-rail{opacity:.2;}}
 @media(prefers-reduced-motion:reduce){main#site.site .hero__platter{animation:none;}main#site.site #cardapio .cat-card__photo{transition:none;}}
+
+/* Logo parallax: independent rear layer, never changes layout. */
+main#site.site .hero::before{transform:translate3d(0,var(--hero-logo-y,0px),0);will-change:transform;}
+body:has(main#site.site) .navbar .nav-links{justify-content:flex-start;gap:clamp(18px,3vw,48px);}
+@media(max-width:1100px){body:has(main#site.site) .home-navbar-frame > .navbar{justify-content:flex-end;}}
+@media(prefers-reduced-motion:reduce){main#site.site .hero::before{transform:none;will-change:auto;}}
