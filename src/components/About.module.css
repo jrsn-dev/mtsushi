@@ -7,7 +7,7 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  grid-template-areas: "copy food" "story food" "stats food";
+  grid-template-areas: "copy food" "story food";
   align-items: start;
   gap: 16px clamp(18px, 2.75vw, 46px);
 }
@@ -103,36 +103,11 @@
 .story[open] .cta svg { rotate: 90deg; }
 .story p { max-width: 46ch; margin: .75rem 0 0; color: #c3bdb8; }
 
-.stats {
-  grid-area: stats;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 2px 0 0;
-}
-
-.stats div {
-  display: flex;
-  flex-direction: column-reverse;
-  border-inline-start: 1px solid #e9e0d54d;
-  padding-inline-start: 12px;
-}
-
-.stats dt { font-size: .8rem; line-height: 1.35; }
-.stats dd {
-  margin: 0 0 4px;
-  font-family: var(--font-display, "Roboto Variable", sans-serif);
-  font-size: clamp(1.65rem, 2.2vw, 2.5rem);
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: -.04em;
-}
-.stats dd span { color: #ed1229; font-size: .8em; }
 
 @media (max-width: 720px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "copy" "food" "story" "stats";
+    grid-template-areas: "copy" "food" "story";
     row-gap: 12px;
   }
 

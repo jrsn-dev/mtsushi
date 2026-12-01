@@ -25,15 +25,6 @@ export default function About() {
           <summary className={styles.cta}>Conheça nossa história <ArrowRight size={24} aria-hidden="true" /></summary>
           <p>O MTSUSHI ARTE nasceu da vontade de tratar cada peça como uma obra. Com arroz no ponto exato, cortes precisos e ingredientes selecionados, nossa cozinha combina a tradição japonesa com criações autorais.</p>
         </details>
-
-        <dl className={styles.stats}>
-          {[
-            ["40", "+", "Criações autorais"],
-            ["100", "%", "Preparado na hora"],
-          ].map(([value, unit, label]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}<span>{unit}</span></dd></div>
-          ))}
-        </dl>
       </div>
     </section>
   );
