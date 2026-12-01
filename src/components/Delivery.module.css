@@ -16,7 +16,7 @@
 
 .eyebrow {
   margin: 0 0 10px;
-  color: #ff8c95;
+  color: inherit;
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .14em;
