@@ -3,10 +3,12 @@
   isolation: isolate;
   display: grid;
   align-items: center;
-  width: 100vw;
-  min-height: 43.7vw;
-  margin-inline: calc((100% - 100vw) / 2);
-  padding: 5.5vw 0 5.25vw 8.15vw;
+  container-type: inline-size;
+  width: 100%;
+  min-height: calc(var(--home-w, 70vw) * .437);
+  padding-block: clamp(32px, 3.85vw, 100px);
+  border: 1px solid #000;
+  border-radius: clamp(16px, 1.6vw, 28px);
   overflow: clip;
   color: #f4eee7;
   background: radial-gradient(ellipse at 0 100%, #430908, transparent 24%), #0a0807;
@@ -21,33 +23,43 @@
   mask-image: linear-gradient(to right, transparent, #000 12%);
 }
 
-.art img {
+.artwork {
   position: absolute;
   right: 0;
   bottom: 0;
-  display: block;
-  width: 100vw;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
+  width: 196.08%;
 }
 
-.content { width: 40.3vw; }
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bagLogo {
+  position: absolute;
+  top: 41%;
+  left: 69.1%;
+  width: 13%;
+  height: auto;
+  transform: translate(-50%, -50%) skewY(-2deg) rotate(-1deg);
+}
+
+.content { width: 43.5%; margin-inline-start: 5%; }
 
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 1.55vw;
-  margin: 0 0 1.55vw;
-  font: 650 clamp(.65rem, .89vw, 1.25rem)/1.5 var(--body);
+  gap: 1.55cqw;
+  margin: 0 0 1.55cqw;
+  font: 650 clamp(.65rem, .89cqw, 1.25rem)/1.5 var(--body);
   letter-spacing: .23em;
   text-transform: uppercase;
 }
 
 .eyebrow::after {
   content: "";
-  width: clamp(28px, 4.55vw, 100px);
+  width: clamp(28px, 4.55cqw, 100px);
   height: 2px;
   background: #e10d20;
 }
@@ -55,7 +67,7 @@
 .title {
   margin: 0;
   color: inherit;
-  font: 760 5.4vw/.98 var(--display);
+  font: 760 5.65cqw/.98 var(--display);
   font-stretch: normal;
   letter-spacing: -.045em;
   text-transform: none;
@@ -65,34 +77,34 @@
 
 .lead {
   max-width: 39ch;
-  margin: 1.25vw 0 0;
-  font: 400 clamp(.95rem, 1.42vw, 2rem)/1.45 var(--body);
+  margin: 1.25cqw 0 0;
+  font: 400 clamp(.95rem, 1.42cqw, 2rem)/1.45 var(--body);
 }
 
 .benefits {
   display: grid;
   grid-template-columns: .83fr 1fr 1.16fr;
   padding: 0;
-  margin: 2.15vw 0 2.75vw;
+  margin: 2.15cqw 0 2.75cqw;
   list-style: none;
 }
 
 .benefits li {
   display: flex;
   align-items: center;
-  gap: 1.2vw;
-  font: 500 clamp(.73rem, 1vw, 1.4rem)/1.3 var(--display);
+  gap: 1.2cqw;
+  font: 500 clamp(.73rem, 1cqw, 1.4rem)/1.3 var(--display);
 }
 
 .benefits li + li {
   border-inline-start: 1px solid #f4eee740;
-  padding-inline-start: 2.45vw;
+  padding-inline-start: 1.45cqw;
 }
 
 .benefits svg {
   flex: none;
-  width: 2.75vw;
-  height: 2.75vw;
+  width: 2.75cqw;
+  height: 2.75cqw;
   color: #e10d20;
   stroke-width: 1.35;
 }
@@ -100,7 +112,7 @@
 .actions {
   display: grid;
   grid-template-columns: 1.08fr 1fr;
-  gap: 1.4vw;
+  gap: 1.4cqw;
 }
 
 .actions a {
@@ -108,12 +120,12 @@
   align-items: center;
   justify-content: center;
   gap: .8em;
-  min-height: max(44px, 3.5vw);
+  min-height: max(44px, 3.5cqw);
   padding: .65em .75em;
   border: 1px solid #f4eee7;
   border-radius: 999px;
   color: #fff;
-  font: 550 clamp(.73rem, 1.06vw, 1.5rem)/1.2 var(--display);
+  font: 550 clamp(.73rem, 1.06cqw, 1.5rem)/1.2 var(--display);
   text-align: center;
   text-decoration: none;
 }
@@ -135,8 +147,8 @@
   align-items: center;
   justify-content: center;
   gap: 1em;
-  margin: 1.8vw 0 0;
-  font: 400 clamp(.78rem, 1.05vw, 1.45rem)/1.4 var(--body);
+  margin: 1.8cqw 0 0;
+  font: 400 clamp(.78rem, 1.05cqw, 1.45rem)/1.4 var(--body);
   text-align: center;
 }
 
@@ -148,7 +160,7 @@
   background: #f4eee74d;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 960px) {
   .section {
     display: flex;
     flex-direction: column-reverse;
@@ -158,12 +170,12 @@
 
   .content { width: min(90%, 560px); margin-inline: auto; }
   .eyebrow { gap: 14px; margin-bottom: 18px; }
-  .title { font-size: clamp(2.65rem, 9.6vw, 4.65rem); }
+  .title { font-size: clamp(2.65rem, 9.6cqw, 4.65rem); }
   .lead { margin-top: 18px; }
   .benefits { margin-block: 24px; }
   .benefits li { gap: 8px; }
   .benefits li + li { padding-inline-start: 10px; }
-  .benefits svg { width: clamp(22px, 5vw, 35px); height: clamp(22px, 5vw, 35px); }
+  .benefits svg { width: clamp(22px, 5cqw, 35px); height: clamp(22px, 5cqw, 35px); }
   .actions { gap: 9px; }
   .hours { gap: .55em; margin-top: 18px; }
 
@@ -176,7 +188,6 @@
     mask-image: linear-gradient(to bottom, transparent, #000 7%);
   }
 
-  .art img { width: 196.08%; }
 }
 
 @media (max-width: 400px) {
