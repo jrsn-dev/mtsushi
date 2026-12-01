@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   margin-block-end: clamp(48px, 6vw, 96px);
   border: 1px solid #34302e;
@@ -91,11 +91,9 @@
 
 .art {
   position: relative;
-  grid-column: 2;
-  grid-row: 1;
   min-width: 0;
+  aspect-ratio: 2.35;
   overflow: hidden;
-  container-type: size;
   background: #0b0908;
 }
 
@@ -103,7 +101,8 @@
   position: absolute;
   top: 50%;
   right: 0;
-  width: max(170%, 228.83cqh);
+  /* Show only the photo on the right half of the original artwork. */
+  width: calc(100% / .51);
   transform: translateY(-50%);
 }
 
@@ -119,9 +118,7 @@
 }
 
 @media (max-width: 720px) {
-  .section { grid-template-columns: minmax(0, 1fr); }
-  .art { grid-column: 1; height: clamp(112px, 30vw, 176px); }
-  .artwork { right: auto; left: 50%; width: max(115%, 228.83cqh); transform: translate(-66%, -50%); }
+  .art { aspect-ratio: 1.75; }
   .title { text-wrap: pretty; }
   .order { display: flex; width: 100%; }
 }
