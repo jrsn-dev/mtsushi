@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Flower2 } from "lucide-react";
 import styles from "./About.module.css";
 
 export default function About() {
@@ -15,7 +15,7 @@ export default function About() {
             ["40", "+", "Criações autorais"], ["100", "%", "Preparado na hora"],
           ].map(([value, unit, label]) => <div key={label}><dt>{label}</dt><dd>{value}<sup>{unit}</sup></dd></div>)}
         </dl>
-        <a className={styles.cta} href="/cardapio">Conheça as criações <span aria-hidden="true"><ArrowRight aria-hidden="true" size="1em" style={{ display: "inline-block", verticalAlign: "-0.1em" }} /></span></a>
+        <a className={styles.cta} href="/cardapio"><Flower2 className={styles.ctaIcon} aria-hidden="true" />Conheça as criações <span aria-hidden="true"><ArrowRight aria-hidden="true" size="1em" style={{ display: "inline-block", verticalAlign: "-0.1em" }} /></span></a>
       </div>
     </section>
   );

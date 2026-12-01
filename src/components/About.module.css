@@ -22,3 +22,9 @@
 .stats sup { font-size: .48em; vertical-align: top; }
 .cta { display: inline-block; padding: .65em 0; border-bottom: 1px solid #b42b39; color: inherit; font: 600 .85rem var(--font-sans); letter-spacing: .1em; text-transform: uppercase; }
 .cta:hover, .cta:focus-visible { color: #ff8589; }
+
+.cta { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .65rem; margin-top: 1.3rem; padding: 1.5rem 0 .7rem; border-bottom: 1px solid #e41b31; }
+.ctaIcon { position: absolute; top: -.9rem; left: 50%; transform: translateX(-50%); width: 1.8rem; height: 1.8rem; stroke-width: 1; color: #f6ead4; }
+.cta::before,.cta::after { content: ""; position: absolute; top: 65%; height: 1px; width: clamp(25px, 9vw, 150px); background: #a51b2c; }
+.cta::before { right: calc(100% + 1rem); }.cta::after { left: calc(100% + 1rem); }
+@media(max-width:600px){.cta::before,.cta::after{display:none}}
