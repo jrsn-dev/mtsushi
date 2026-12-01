@@ -1,7 +1,9 @@
 .section {
-  padding-block: clamp(28px, 3.25vw, 52px);
+  margin-block: clamp(24px, 4vw, 64px) clamp(56px, 7vw, 112px);
+  padding-block: clamp(44px, 6vw, 96px) clamp(28px, 4vw, 64px);
+  border-block: 1px solid #e9e0d529;
   color: #e9e0d5;
-  background: radial-gradient(ellipse at 75% 52%, #190c09, transparent 58%), #080707;
+  background: #080707;
 }
 
 .layout {
@@ -9,7 +11,7 @@
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   grid-template-areas: "copy food" "story food";
   align-items: start;
-  gap: 16px clamp(18px, 2.75vw, 46px);
+  gap: 24px clamp(24px, 4vw, 64px);
 }
 
 .copy { grid-area: copy; }
@@ -59,8 +61,7 @@
   align-self: center;
   justify-self: end;
   display: block;
-  width: 116%;
-  max-width: none;
+  width: 100%;
   max-height: 345px;
   height: auto;
   object-fit: contain;
@@ -68,7 +69,11 @@
   pointer-events: none;
 }
 
-.story { grid-area: story; }
+.story {
+  grid-area: story;
+  border-block-start: 1px solid #e9e0d529;
+  padding-block-start: 12px;
+}
 
 .cta {
   position: relative;
@@ -108,11 +113,20 @@
   .layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "copy" "food" "story";
-    row-gap: 12px;
+    row-gap: 24px;
   }
 
+  .copy { text-align: center; }
+  .brand { justify-content: center; margin-bottom: 16px; }
+  .brand::after { display: none; }
   .copy h2 { font-size: clamp(1.7rem, 6.7vw, 2.5rem); }
-  .food { width: min(100%, 410px); max-height: 220px; justify-self: center; }
+  .description { margin-inline: auto; }
+  .food {
+    width: min(100%, 440px);
+    max-height: none;
+    justify-self: center;
+    object-position: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
