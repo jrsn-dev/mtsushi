@@ -617,3 +617,74 @@ main#site.site .hero::before{transform:translate3d(0,var(--hero-logo-y,0px),0);w
 body:has(main#site.site) .navbar .nav-links{justify-content:flex-start;gap:clamp(18px,3vw,48px);}
 @media(max-width:1100px){body:has(main#site.site) .home-navbar-frame > .navbar{justify-content:flex-end;}}
 @media(prefers-reduced-motion:reduce){main#site.site .hero::before{transform:none;will-change:auto;}}
+
+
+/* Compact editorial footer — every item below one top rule. */
+main#site.site .footer--minimal {
+  padding: 0 0 22px;
+  background: transparent;
+}
+main#site.site .footer--minimal > .section__inner {
+  border-top: 1px solid #ffffff30;
+  padding-top: 14px;
+}
+main#site.site .footer--minimal .footer__main {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: clamp(16px,3vw,48px);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+main#site.site .footer--minimal .footer__official-brand {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background: none;
+}
+main#site.site .footer--minimal .footer__official-brand img {
+  display: block;
+  width: clamp(145px,15vw,235px);
+  height: auto;
+  object-fit: contain;
+  filter: none;
+}
+main#site.site .footer--minimal .footer__links {
+  border-left: 1px solid #ffffff26;
+  padding-left: clamp(16px,3vw,48px);
+  gap: clamp(14px,2vw,32px);
+  flex: 0 1 auto;
+  color: #f3eee8;
+  font-size: clamp(.78rem,1vw,1rem);
+}
+main#site.site .footer--minimal .socials {
+  margin: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+main#site.site .footer--minimal .socials a + a {
+  border-left: 1px solid #ffffff26;
+}
+main#site.site .footer--minimal .footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border: 0;
+  margin: 0;
+  padding: 10px 0 0;
+  font-size: .78rem;
+  color: #a8a29c;
+}
+main#site.site .footer--minimal .footer__credit img { width: 82px; height: auto; }
+@media(max-width:700px) {
+  main#site.site .footer--minimal .footer__main { flex-wrap: wrap; gap: 6px 14px; }
+  main#site.site .footer--minimal .footer__official-brand img { width: clamp(125px,39vw,180px); }
+  main#site.site .footer--minimal .footer__links { order: 3; flex: 1 1 100%; justify-content: flex-start; border: 0; padding: 0; }
+  main#site.site .footer--minimal .footer__bottom { align-items: flex-start; justify-content: flex-start; flex-direction: column; gap: 12px; text-align: left; }
+  main#site.site .footer--minimal .socials { gap: 0; }
+}
