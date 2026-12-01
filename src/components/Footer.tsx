@@ -9,7 +9,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="footer footer--minimal">
+    <footer id="contato" className="footer footer--minimal">
       <div className="section__inner">
         <div className="footer__main">
           <a className="brand" href="#inicio" aria-label="MTSUSHI ARTE — início">
@@ -50,7 +50,6 @@ export default function Footer() {
           <nav className="footer__links" aria-label="Navegação do rodapé">
             <a href="/cardapio">Cardápio</a>
             <a href="#delivery">Delivery</a>
-            <a href="#contato">Contato</a>
           </nav>
           <div className="socials" aria-label="Redes sociais">
             {socials.map(({ label, href, Icon }) => (

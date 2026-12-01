@@ -2,7 +2,6 @@ import Script from "next/script";
 import { StoreProvider } from "@/components/StoreProvider";
 import About from "@/components/About";
 import Categories from "@/components/Categories";
-import Contact from "@/components/Contact";
 import Delivery from "@/components/Delivery";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -15,7 +14,7 @@ export default function Home() {
   return (
     <StoreProvider>
       <link rel="stylesheet" precedence="home" href="/assets/css/style.css?v=4" />
-      <link rel="stylesheet" precedence="home" href="/assets/css/improvements.css?v=38" />
+      <link rel="stylesheet" precedence="home" href="/assets/css/improvements.css?v=39" />
       <a className="skip-link" href="#inicio">
         Pular para o conteúdo
       </a>
@@ -33,7 +32,6 @@ export default function Home() {
           <Categories />
           <About />
           <Delivery />
-          <Contact />
           <Footer />
         </div>
       </main>
