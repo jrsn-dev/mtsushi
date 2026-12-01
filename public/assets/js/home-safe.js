@@ -7,6 +7,8 @@
   const navbar = document.getElementById("navbar");
   const stage = document.getElementById("sushiStage");
   const progress = document.querySelector(".page-progress__bar");
+  const hero = document.getElementById("inicio");
+  let logoY = 0, logoTravel = 0;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pieces = stage ? Array.from(stage.querySelectorAll(".sushi-piece")).map(el => ({
     el, lane: Math.random(), spacing: Math.random(),
@@ -38,6 +40,7 @@
   function measure() {
     width = stage?.clientWidth || 0;
     height = window.innerHeight;
+    logoTravel = Math.min(hero?.offsetHeight || 0, height) * (window.innerWidth <= 700 ? .13 : .24);
     const oldTravel = travel;
     let maxHalf = 0;
     for (const piece of pieces) {
@@ -79,6 +82,12 @@
     const scroll = window.scrollY;
     if (!reduced) {
       time += dt;
+      if (hero) {
+        const targetY = clamp(scroll * .35, 0, logoTravel);
+        logoY += (targetY - logoY) * (1 - Math.exp(-dt * 10));
+        if (Math.abs(targetY - logoY) < .05) logoY = targetY;
+        hero.style.setProperty("--hero-logo-y", logoY.toFixed(2) + "px");
+      }
       const delta = scroll - lastScroll;
       const rawVelocity = clamp(delta / Math.max(dt, .001), -2400, 2400);
       scrollVelocity += (rawVelocity - scrollVelocity) * (1 - Math.exp(-dt * 12));
