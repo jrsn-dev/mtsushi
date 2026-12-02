@@ -614,8 +614,6 @@ main#site.site #delivery .delivery__actions .btn{background:#080808;border-color
 
 /* Logo parallax: independent rear layer, never changes layout. */
 main#site.site .hero::before{transform:translate3d(0,var(--hero-logo-y,0px),0);will-change:transform;}
-body:has(main#site.site) .navbar .nav-links{justify-content:flex-start;gap:clamp(18px,3vw,48px);}
-@media(max-width:1100px){body:has(main#site.site) .home-navbar-frame > .navbar{justify-content:flex-end;}}
 @media(prefers-reduced-motion:reduce){main#site.site .hero::before{transform:none;will-change:auto;}}
 
 
