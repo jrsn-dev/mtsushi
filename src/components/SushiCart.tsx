@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, MessageCircle, Minus, Plus, ShoppingCart, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { formatPrice, prices } from "./cardapio.js";
 import "./SushiCart.css";
 
@@ -33,6 +33,7 @@ export function SushiCart({ cart, change, whatsapp }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const launchButton = useRef<HTMLButtonElement>(null);
   const [step, setStep] = useState(0);
   const [delivery, setDelivery] = useState(initialDelivery);
   const [payment, setPayment] = useState<Payment | "">("");
@@ -105,25 +106,27 @@ export function SushiCart({ cart, change, whatsapp }: {
 
   return (
     <>
-      <button className="catalog-cart-launch" type="button" aria-haspopup="dialog" aria-label={"Abrir carrinho com " + count + " itens"} onClick={() => {
+      <button ref={launchButton} className="catalog-cart-launch" type="button" aria-haspopup="dialog"
+        aria-label={`Abrir carrinho com ${count} ${count === 1 ? "item" : "itens"}`} onClick={() => {
         goTo(0);
         dialog.current?.showModal();
         heading.current?.focus();
       }}>
-        <ShoppingCart aria-hidden="true" />
-        <span className="catalog-cart-count">{count}</span>
+        <ShoppingBag aria-hidden="true" />
+        {count > 0 && <span className="catalog-cart-count" aria-hidden="true">{count}</span>}
       </button>
-      <button className="catalog-cart-bar" type="button" aria-haspopup="dialog" onClick={() => {
+      {count > 0 && <button className="catalog-cart-bar" type="button" aria-haspopup="dialog" onClick={() => {
         goTo(0);
         dialog.current?.showModal();
         heading.current?.focus();
       }}>
-        <span className="catalog-cart-bar-label"><ShoppingCart aria-hidden="true" /> Ver carrinho</span>
+        <span className="catalog-cart-bar-label"><ShoppingBag aria-hidden="true" /> Ver carrinho</span>
         <span className="catalog-cart-bar-count">{count} {count === 1 ? "item" : "itens"}</span>
         <strong>{formatPrice(subtotal)}</strong>
         <ArrowRight aria-hidden="true" />
-      </button>
-      <dialog ref={dialog} className="checkout" aria-labelledby="order-title" data-lenis-prevent>
+      </button>}
+      <dialog ref={dialog} className="checkout" aria-labelledby="order-title" data-lenis-prevent
+        onClose={() => { if (count === 0) launchButton.current?.focus(); }}>
         <header className="checkout-heading">
           <h2 id="order-title" ref={heading} tabIndex={-1}>{steps[step]}</h2>
           <button className="button button-outline checkout-icon" type="button" aria-label="Fechar pedido"

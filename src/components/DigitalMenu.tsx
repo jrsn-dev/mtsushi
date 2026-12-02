@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { CategoryIcon } from "./CategoryIcon";
-import { Minus, Plus, Menu as MenuIcon, Instagram, ArrowUpRight, ShoppingCart } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowUpRight, Instagram, Minus, Plus, ShoppingBag } from "lucide-react";
 import { categories, categoryAliases, formatPrice, menuNotes } from "./cardapio.js";
 import { SushiCart } from "./SushiCart";
 
@@ -25,6 +24,18 @@ export function DigitalMenu({ selected, whatsapp }: { selected: string; whatsapp
   const [quantities, setQuantities] = useState<Cart>({});
   const [ready, setReady] = useState(false);
   const [lastAdded, setLastAdded] = useState("");
+  const categoryList = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const list = categoryList.current;
+    const active = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!list || !active) return;
+    const left = active.offsetLeft;
+    const right = left + active.offsetWidth;
+    if (left < list.scrollLeft || right > list.scrollLeft + list.clientWidth) {
+      list.scrollLeft = left - (list.clientWidth - active.offsetWidth) / 2;
+    }
+  }, [group.slug]);
 
   useEffect(() => {
     try {
@@ -77,45 +88,40 @@ export function DigitalMenu({ selected, whatsapp }: { selected: string; whatsapp
   }
 
   return (
-    <main className="catalog-page shell" id="catalogo">
+    <main className="catalog-page" id="catalogo">
       <header className="catalog-top">
-        <details className="catalog-menu">
-          <summary aria-label="Abrir menu"><MenuIcon aria-hidden="true" /></summary>
-          <nav className="catalog-menu-links" aria-label="Navegação principal">
-            <a href="/">Página inicial</a>
-            <a href="/#cardapio">Conheça o cardápio</a>
-            <a href="/#delivery">Entrega</a>
-            <a href="https://www.instagram.com/mtsushiarte/" target="_blank" rel="noreferrer">
-              <Instagram aria-hidden="true" /> Instagram <ArrowUpRight aria-hidden="true" />
-            </a>
-          </nav>
-        </details>
-        <a className="catalog-brand" href="/" aria-label="MT Sushi Arte - página inicial">
-          <img src="/images/mt-sushi-logo-stacked.svg" width="320" height="230" alt="MT Sushi Arte" />
-        </a>
+        <nav className="catalog-nav" aria-label="Navegação principal">
+          <a href="/"><ArrowLeft aria-hidden="true" /> Início</a>
+          <a className="catalog-nav-current" href="#categorias">Cardápio</a>
+          <a href="/#delivery">Entrega</a>
+        </nav>
         <SushiCart cart={cart} change={change} whatsapp={whatsapp} />
       </header>
 
       <section className="catalog-hero" aria-labelledby="catalog-title">
         <div className="catalog-intro">
-          <span className="catalog-eyebrow">ESCOLHA SEUS FAVORITOS</span>
-          <h1 id="catalog-title">Cardápio Digital</h1>
-          <p>Escolha, adicione ao carrinho e finalize seu pedido!</p>
-          <span className="catalog-accent" aria-hidden="true" />
+          <p className="catalog-eyebrow">MTSUSHI ARTE <span>—</span> 12 anos de história</p>
+          <h1 id="catalog-title">Tradição que se sente.<br /><em>Arte</em> que se prova.</h1>
+          <p className="catalog-lead">Mais que sushi, uma experiência japonesa autêntica, com ingredientes selecionados e preparo artesanal.</p>
         </div>
+        <Image className="catalog-hero-photo" src="/assets/img/hero-sushi-platter.webp" alt=""
+          width={1200} height={800} sizes="(max-width: 640px) 82vw, 40vw" preload />
       </section>
 
-      <nav className="catalog-categories" aria-label="Categorias do cardápio">
-        {categories.map(({ slug: groupSlug, name }) => {
-
-          return (
-          <Link key={groupSlug} href={"/cardapio?categoria=" + groupSlug} scroll={false}
-            className="catalog-category" aria-current={group.slug === groupSlug ? "page" : undefined}>
-            <CategoryIcon slug={groupSlug} />
-            <span>{name}</span>
-          </Link>
-        ); })}
-      </nav>
+      <section className="catalog-category-section" id="categorias" aria-labelledby="catalog-categories-title">
+        <h2 id="catalog-categories-title">Cardápio</h2>
+        <nav className="catalog-categories" ref={categoryList} aria-label="Categorias do cardápio">
+          {categories.map(({ slug: groupSlug, name }) => (
+            <Link key={groupSlug} href={"/cardapio?categoria=" + groupSlug} scroll={false}
+              className="catalog-category" aria-current={group.slug === groupSlug ? "page" : undefined}>
+              <Image src={`/assets/img/categories/${groupSlug}.webp`} alt="" width={288} height={240}
+                sizes="(max-width: 700px) 30vw, 16vw" />
+              <span>{name}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+      </section>
 
       <section className="catalog-section" aria-labelledby="catalog-category">
         <div className="catalog-section-heading">
@@ -128,13 +134,14 @@ export function DigitalMenu({ selected, whatsapp }: { selected: string; whatsapp
             const inCart = cart[item.name] ?? 0;
             const available = 99 - inCart;
             return (
-              <article id={`${group.slug}-${index + 1}`} className="catalog-item" key={item.name}>
+              <article id={`${group.slug}-${index + 1}`} className="catalog-item" key={item.name}
+                aria-labelledby={`dish-${group.slug}-${index + 1}`}>
                 <div className="catalog-item-photo">
                   <Image src={"/images/cardapio/" + item.image + ".webp"} alt={(item.recreated ? "Reconstituição de " : "") + item.name}
-                    width={500} height={350} sizes="(max-width: 520px) 120px, (max-width: 860px) 160px, 230px" />
+                    width={500} height={350} sizes="(max-width: 639px) 33vw, (max-width: 1199px) 44vw, 24vw" />
                 </div>
                 <div className="catalog-item-copy">
-                  <h3>{item.name}</h3>
+                  <h3 id={`dish-${group.slug}-${index + 1}`}>{item.name}</h3>
                   {item.detail && <p className="catalog-description">{item.detail}</p>}
                   {item.recreated && <small>Imagem ilustrativa</small>}
                   {item.portion && <p className="catalog-portion">{item.portion}</p>}
@@ -150,7 +157,7 @@ export function DigitalMenu({ selected, whatsapp }: { selected: string; whatsapp
                   </div>
                   <button className="catalog-add" type="button" onClick={() => addToCart(item.name)}
                     disabled={!ready || available <= 0}>
-                    <ShoppingCart aria-hidden="true" /> {available <= 0 ? "Limite atingido" : "Adicionar"}
+                    <ShoppingBag aria-hidden="true" /> {available <= 0 ? "Limite atingido" : "Adicionar"}
                   </button>
                 </div>
               </article>
@@ -159,7 +166,10 @@ export function DigitalMenu({ selected, whatsapp }: { selected: string; whatsapp
         </div>
       </section>
       <footer className="catalog-footer">
-        {menuNotes.map((note) => <p key={note}>{note}</p>)}
+        <div>{menuNotes.map((note) => <p key={note}>{note}</p>)}</div>
+        <a href="https://www.instagram.com/mtsushiarte/" target="_blank" rel="noreferrer">
+          <Instagram aria-hidden="true" /> Instagram <ArrowUpRight aria-hidden="true" />
+        </a>
       </footer>
       <p className="visually-hidden" role="status">{lastAdded && (lastAdded + ": " + (cart[lastAdded] ?? 0) + " no pedido")}</p>
     </main>
