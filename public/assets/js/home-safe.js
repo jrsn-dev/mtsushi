@@ -69,7 +69,7 @@
   }
   function updateNavigation() {
     const scroll = window.scrollY;
-    navbar?.classList.toggle("is-scrolled", scroll > 40);
+    navbar?.classList.toggle("is-scrolled", scroll > 0);
     let active = targets[0];
     for (const item of targets) if (item.section.getBoundingClientRect().top <= window.innerHeight * .45) active = item;
     for (const item of targets) item.link.classList.toggle("is-active", item === active);

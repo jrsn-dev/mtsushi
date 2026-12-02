@@ -10,9 +10,16 @@ export default function Navbar() {
   return (
     <div className="home-navbar-frame">
     <header className="navbar" id="navbar">
-      <a className="brand brand--original" href="#inicio" aria-label="MTSUSHI ARTE — início">
-        <img className="navbar__logo" src="/images/mt-sushi-logo-static.svg" width={1575} height={401} alt="MTSUSHI ARTE" decoding="async" />
-      </a>
+      <button
+        className="menu-toggle"
+        id="menuToggle"
+        aria-label={panel === "menu" ? "Fechar menu" : "Abrir menu"}
+        aria-expanded={panel === "menu"}
+        aria-controls="mobileMenu"
+        onClick={() => togglePanel("menu")}
+      >
+        {panel === "menu" ? <X aria-hidden="true" /> : <Menu aria-hidden="true" /> }
+      </button>
 
       <nav className="nav-links" aria-label="Navegação principal">
         <a className="nav-link is-active" href="#inicio">
@@ -59,16 +66,6 @@ export default function Navbar() {
         <a className="btn btn--red btn--sm nav-cta" href="#delivery">
           Pedir agora <span className="btn__arrow" aria-hidden="true"><ArrowRight aria-hidden="true" size="1em" style={{ display: "inline-block", verticalAlign: "-0.1em" }} /></span>
         </a>
-        <button
-          className="menu-toggle"
-          id="menuToggle"
-          aria-label={panel === "menu" ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={panel === "menu"}
-          aria-controls="mobileMenu"
-          onClick={() => togglePanel("menu")}
-        >
-          {panel === "menu" ? <X aria-hidden="true" /> : <Menu aria-hidden="true" /> }
-        </button>
       </div>
     </header>
     </div>
