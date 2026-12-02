@@ -31,7 +31,7 @@ export default function Navbar() {
         <a className="nav-link" href="/cardapio?categoria=combos">
           Combos
         </a>
-        <a className="nav-link" href="/cardapio#arte">
+        <a className="nav-link" href="/nossa-arte">
           Nossa arte
         </a>
         <a className="nav-link" href="#contato">
