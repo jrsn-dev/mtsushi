@@ -572,11 +572,6 @@ main#site.site .hero__features .feature strong {
 
 /* Japanese Culinary Editorial — centered cinematic composition */
 body:has(main#site.site){--home-w:70vw;background:#080808;background-image:none;}
-body:has(main#site.site) .home-navbar-frame > .navbar{top:0;height:88px;border:0;border-radius:0;box-shadow:none;background:#080808ed;backdrop-filter:none;padding-inline:0;}
-body:has(main#site.site) .navbar::before,body:has(main#site.site) .navbar::after{display:none;}
-body:has(main#site.site) .navbar .nav-link{letter-spacing:0;text-transform:none;font-size:clamp(11px,.9vw,15px);color:#f3eee8;}
-body:has(main#site.site) .navbar .nav-cta{background:transparent;border:1px solid #d9d2cb;border-radius:999px;color:#fff;box-shadow:none;}
-body:has(main#site.site) .navbar.is-scrolled{height:68px;border-bottom:1px solid #ffffff22;}
 main#site.site .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:0;position:relative;isolation:isolate;min-height:100svh;padding:clamp(110px,11vh,155px) 0 42px;text-align:center;overflow:visible;}
 main#site.site .home-content > .hero{overflow:visible;}
 main#site.site .hero__glow{inset:0; width:auto;height:auto;border-radius:0;filter:none;background:radial-gradient(ellipse at 50% 66%,#6d0c1338,transparent 65%);z-index:-1;}
@@ -608,8 +603,8 @@ main#site.site #delivery .delivery__copy h2{font-family:var(--font-display);font
 main#site.site #delivery .delivery__copy h2 em{color:#fff;font-style:normal;}
 main#site.site #delivery .delivery__actions{margin-top:32px;}
 main#site.site #delivery .delivery__actions .btn{background:#080808;border-color:#080808;}
-@media(max-width:1100px){body:has(main#site.site){--home-w:88vw;}body:has(main#site.site) .navbar .nav-links{display:none;}body:has(main#site.site) .navbar .menu-toggle{display:flex;}}
-@media(max-width:700px){body:has(main#site.site){--home-w:92vw;}body:has(main#site.site) .home-navbar-frame > .navbar{height:64px;gap:6px;}body:has(main#site.site) .navbar .nav-cta{display:none;}main#site.site .hero{padding:100px 0 40px;min-height:0;gap:16px;}main#site.site .hero__title{font-size:clamp(18px,5vw,28px);margin:0;}main#site.site .hero::before{width:96%;}main#site.site .hero__platter{width:100%;margin-top:45px;}main#site.site .hero__lead{grid-row:3;max-width:34ch;justify-self:center;text-align:center;}main#site.site .hero__actions{grid-row:4;flex-direction:row;flex-wrap:wrap;justify-content:center;}main#site.site .hero__features{grid-row:5;width:100%;flex-direction:row;justify-content:space-between;gap:8px;padding:14px;}main#site.site .hero__features .feature{flex:1;text-align:center;justify-content:center;}body:has(main#site.site) .sushi-rail{opacity:.2;}}
+@media(max-width:1100px){body:has(main#site.site){--home-w:88vw;}}
+@media(max-width:700px){body:has(main#site.site){--home-w:92vw;}main#site.site .hero{padding:100px 0 40px;min-height:0;gap:16px;}main#site.site .hero__title{font-size:clamp(18px,5vw,28px);margin:0;}main#site.site .hero::before{width:96%;}main#site.site .hero__platter{width:100%;margin-top:45px;}main#site.site .hero__lead{grid-row:3;max-width:34ch;justify-self:center;text-align:center;}main#site.site .hero__actions{grid-row:4;flex-direction:row;flex-wrap:wrap;justify-content:center;}main#site.site .hero__features{grid-row:5;width:100%;flex-direction:row;justify-content:space-between;gap:8px;padding:14px;}main#site.site .hero__features .feature{flex:1;text-align:center;justify-content:center;}body:has(main#site.site) .sushi-rail{opacity:.2;}}
 @media(prefers-reduced-motion:reduce){main#site.site .hero__platter{animation:none;}main#site.site #cardapio .cat-card__photo{transition:none;}}
 
 /* Logo parallax: independent rear layer, never changes layout. */
