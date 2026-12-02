@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Instagram, Minus, Plus, ShoppingBag } from "lucide-react";
 import { categories, categoryAliases, formatPrice, menuNotes } from "./cardapio.js";
 import { SushiCart } from "./SushiCart";
@@ -16,7 +16,7 @@ cartNames.set("HOT ROLL MORANGO COM NUTELLA", "HOT ROLL MORANGO C/ NUTELLA");
 type Cart = Record<string, number>;
 
 
-export function DigitalMenu({ selected, whatsapp }: { selected: string; whatsapp: string }) {
+export function DigitalMenu({ selected, whatsapp, intro }: { selected: string; whatsapp: string; intro: ReactNode }) {
   const slug = categoryAliases[selected as keyof typeof categoryAliases] ?? selected;
   const group = categories.find((entry) => entry.slug === slug) ?? categories[0];
   const items = group.items;
@@ -98,15 +98,7 @@ export function DigitalMenu({ selected, whatsapp }: { selected: string; whatsapp
         <SushiCart cart={cart} change={change} whatsapp={whatsapp} />
       </header>
 
-      <section className="catalog-hero" aria-labelledby="catalog-title">
-        <div className="catalog-intro">
-          <p className="catalog-eyebrow">MTSUSHI ARTE <span>—</span> 12 anos de história</p>
-          <h1 id="catalog-title">Tradição que se sente.<br /><em>Arte</em> que se prova.</h1>
-          <p className="catalog-lead">Mais que sushi, uma experiência japonesa autêntica, com ingredientes selecionados e preparo artesanal.</p>
-        </div>
-        <Image className="catalog-hero-photo" src="/assets/img/hero-sushi-platter.webp" alt=""
-          width={1200} height={800} sizes="(max-width: 640px) 82vw, 40vw" preload />
-      </section>
+      {intro}
 
       <section className="catalog-category-section" id="categorias" aria-labelledby="catalog-categories-title">
         <h2 id="catalog-categories-title">Cardápio</h2>

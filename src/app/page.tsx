@@ -1,6 +1,5 @@
 import Script from "next/script";
 import { StoreProvider } from "@/components/StoreProvider";
-import About from "@/components/About";
 import Categories from "@/components/Categories";
 import Delivery from "@/components/Delivery";
 import Footer from "@/components/Footer";
@@ -30,7 +29,6 @@ export default function Home() {
         <div className="home-content">
           <Hero />
           <Categories />
-          <About />
           <Delivery />
           <Footer />
         </div>
