@@ -46,6 +46,7 @@ export function SushiCart({ cart, change, whatsapp }: {
   const fee = districtFees.get(delivery.district);
   const total = fee == null ? null : subtotal + fee;
   const feeLabel = fee == null ? "a confirmar com a loja" : formatPrice(fee);
+  const totalLabel = total == null ? "a confirmar com o frete" : formatPrice(total);
   const count = entries.reduce((total, [, quantity]) => total + quantity, 0);
 
   useEffect(() => {
@@ -92,7 +93,7 @@ export function SushiCart({ cart, change, whatsapp }: {
     `*Quantidade total:* ${count} ${count === 1 ? "item" : "itens"}`,
     `*Subtotal dos produtos:* ${formatPrice(subtotal)}`,
     `*Taxa de entrega:* ${feeLabel}`,
-    `*Total do pedido:* ${total == null ? "a confirmar com o frete" : formatPrice(total)}`,
+    `*Total do pedido:* ${totalLabel}`,
     "",
     "*DADOS DA ENTREGA*",
     `*Nome:* ${delivery.name.trim()}`,
@@ -205,6 +206,11 @@ export function SushiCart({ cart, change, whatsapp }: {
             )}
             {step === 2 && (
               <>
+                <dl className="checkout-payment-summary">
+                  <div><dt>Valor dos produtos</dt><dd>{formatPrice(subtotal)}</dd></div>
+                  <div><dt>Frete</dt><dd>{feeLabel}</dd></div>
+                  <div><dt>Total do pedido</dt><dd>{totalLabel}</dd></div>
+                </dl>
                 <fieldset className="checkout-payment">
                   <legend>Forma de pagamento preferida</legend>
                   {paymentOptions.map((option) => (
@@ -215,6 +221,9 @@ export function SushiCart({ cart, change, whatsapp }: {
                     </label>
                   ))}
                 </fieldset>
+                {payment === "Pix" && (
+                  <p>Após pagar por Pix, envie o comprovante na conversa do pedido no WhatsApp da loja.</p>
+                )}
                 {payment === "Dinheiro na entrega" && (
                   <div className="checkout-cash">
                     <label className="checkout-choice">
@@ -235,12 +244,13 @@ export function SushiCart({ cart, change, whatsapp }: {
 
               </>
             )}
-            {(step === 1 || step === 2) && delivery.district && (
+            {step === 1 && delivery.district && (
               <p aria-live="polite">Frete: {feeLabel}. {total != null && <strong>Total: {formatPrice(total)}</strong>}</p>
             )}
             {step === 3 && (
               <>
                 <label>Mensagem pronta para a MT Sushi Arte<textarea readOnly value={summary} rows={14} /></label>
+                {payment === "Pix" && <p>Depois de pagar por Pix, envie o comprovante na conversa do pedido.</p>}
                 <p>O WhatsApp abrirá com todos os itens, valores, endereço, observações e forma de pagamento preenchidos. Confira a mensagem e toque em Enviar.</p>
               </>
             )}
