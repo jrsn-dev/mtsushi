@@ -30,7 +30,7 @@
 .checkout-step, .checkout-step label { display: grid; gap: .6rem; min-width: 0; }
 .checkout-step { gap: 1rem; }
 .checkout-step label, .checkout-payment legend { font-weight: 650; }
-.checkout-step input:not([type="radio"], [type="checkbox"]), .checkout-step textarea {
+.checkout-step input:not([type="radio"], [type="checkbox"]), .checkout-step select, .checkout-step textarea {
   width: 100%;
   min-width: 0;
   padding: .65rem .8rem;

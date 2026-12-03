@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, MessageCircle, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { formatPrice, prices } from "./cardapio.js";
+import { districtFees } from "../lib/delivery";
 import "./SushiCart.css";
 
 const steps = ["Sacola", "Entrega", "Pagamento", "Revisão"] as const;
@@ -13,17 +14,15 @@ type Delivery = {
   address: string;
   number: string;
   district: string;
-  city: string;
+  otherDistrict: string;
   notes: string;
 };
 
-const initialDelivery: Delivery = { name: "", address: "", number: "", district: "", city: "", notes: "" };
+const initialDelivery: Delivery = { name: "", address: "", number: "", district: "", otherDistrict: "", notes: "" };
 const deliveryFields = [
   { name: "name", label: "Seu nome", autoComplete: "name", maxLength: 100 },
   { name: "address", label: "Rua ou avenida", autoComplete: "address-line1", maxLength: 120 },
   { name: "number", label: "Número", autoComplete: "off", maxLength: 20 },
-  { name: "district", label: "Bairro", autoComplete: "address-level3", maxLength: 80 },
-  { name: "city", label: "Cidade", autoComplete: "address-level2", maxLength: 80 },
 ] as const;
 
 export function SushiCart({ cart, change, whatsapp }: {
@@ -42,6 +41,11 @@ export function SushiCart({ cart, change, whatsapp }: {
   const [feedback, setFeedback] = useState("");
   const entries = Object.entries(cart).filter(([, quantity]) => quantity > 0);
   const subtotal = entries.reduce((total, [name, quantity]) => total + (prices.get(name) ?? 0) * quantity, 0);
+  const manualDistrict = delivery.district === "other";
+  const districtName = manualDistrict ? delivery.otherDistrict.trim() : delivery.district;
+  const fee = districtFees.get(delivery.district);
+  const total = fee == null ? null : subtotal + fee;
+  const feeLabel = fee == null ? "a confirmar com a loja" : formatPrice(fee);
   const count = entries.reduce((total, [, quantity]) => total + quantity, 0);
 
   useEffect(() => {
@@ -56,7 +60,7 @@ export function SushiCart({ cart, change, whatsapp }: {
   function advance(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (step >= steps.length - 1) return;
-    if (step === 1 && deliveryFields.some(({ name }) => !delivery[name].trim())) {
+    if (step === 1 && (!districtName || deliveryFields.some(({ name }) => !delivery[name].trim()))) {
       setFeedback("Preencha todos os dados obrigatórios da entrega.");
       return;
     }
@@ -64,8 +68,8 @@ export function SushiCart({ cart, change, whatsapp }: {
       setFeedback("Selecione a forma de pagamento.");
       return;
     }
-    if (step === 2 && payment === "Dinheiro na entrega" && needsChange && !(Number(cash.replace(",", ".")) >= subtotal / 100)) {
-      setFeedback("O valor para troco deve ser igual ou maior que o subtotal do pedido.");
+    if (step === 2 && payment === "Dinheiro na entrega" && needsChange && !(Number(cash.replace(",", ".")) >= (total ?? subtotal) / 100)) {
+      setFeedback(`O valor para troco deve ser de pelo menos ${formatPrice(total ?? subtotal)}.`);
       return;
     }
     goTo(step + 1);
@@ -87,20 +91,21 @@ export function SushiCart({ cart, change, whatsapp }: {
     "",
     `*Quantidade total:* ${count} ${count === 1 ? "item" : "itens"}`,
     `*Subtotal dos produtos:* ${formatPrice(subtotal)}`,
-    "*Taxa de entrega:* a confirmar com a loja",
+    `*Taxa de entrega:* ${feeLabel}`,
+    `*Total do pedido:* ${total == null ? "a confirmar com o frete" : formatPrice(total)}`,
     "",
     "*DADOS DA ENTREGA*",
     `*Nome:* ${delivery.name.trim()}`,
     `*Endereço:* ${delivery.address.trim()}, ${delivery.number.trim()}`,
-    `*Bairro:* ${delivery.district.trim()}`,
-    `*Cidade:* ${delivery.city.trim()}`,
+    `*Bairro:* ${districtName}`,
+    "*Cidade:* Jacarezinho - PR",
     `*Observações:* ${delivery.notes.trim() || "Nenhuma"}`,
     "",
     "*PAGAMENTO*",
     `*Forma:* ${payment}`,
     ...(payment === "Dinheiro na entrega" ? [needsChange ? `*Troco para:* ${formattedCash}` : "*Troco:* não necessário"] : []),
     "",
-    "Olá! Gostaria de confirmar este pedido. Por favor, informem a disponibilidade, o frete, o total final e o prazo de entrega. Obrigado!",
+    "Olá! Gostaria de confirmar este pedido. Por favor, informem a disponibilidade e o prazo de entrega. Obrigado!",
   ].join("\n");
   const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(summary)}`;
 
@@ -176,12 +181,26 @@ export function SushiCart({ cart, change, whatsapp }: {
                         onChange={(event) => setDelivery({ ...delivery, [name]: event.target.value })} />
                     </label>
                   ))}
+                  <label>Bairro de Jacarezinho (PR)
+                    <select name="district" autoComplete="address-level3" required value={delivery.district}
+                      onChange={(event) => setDelivery({ ...delivery, district: event.target.value })}>
+                      <option value="">Selecione o bairro</option>
+                      {Array.from(districtFees, ([name, amount]) => (
+                        <option key={name} value={name}>{name}{amount != null && ` — ${formatPrice(amount)}`}</option>
+                      ))}
+                      <option value="other">Meu bairro não está na lista</option>
+                    </select>
+                  </label>
+                  {manualDistrict && <label>Nome do bairro
+                    <input name="otherDistrict" required maxLength={80} value={delivery.otherDistrict}
+                      onChange={(event) => setDelivery({ ...delivery, otherDistrict: event.target.value })} />
+                  </label>}
                 </div>
                 <label>Complemento e observações (opcional)
                   <textarea name="notes" rows={2} maxLength={240} value={delivery.notes}
                     onChange={(event) => setDelivery({ ...delivery, notes: event.target.value })} />
                 </label>
-                <p>A loja confirma a cobertura, o frete e o prazo de entrega.</p>
+
               </>
             )}
             {step === 2 && (
@@ -213,8 +232,11 @@ export function SushiCart({ cart, change, whatsapp }: {
                     )}
                   </div>
                 )}
-                <p>Confirme a forma de pagamento e o total com a loja antes de pagar.</p>
+
               </>
+            )}
+            {(step === 1 || step === 2) && delivery.district && (
+              <p aria-live="polite">Frete: {feeLabel}. {total != null && <strong>Total: {formatPrice(total)}</strong>}</p>
             )}
             {step === 3 && (
               <>
