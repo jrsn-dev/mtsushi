@@ -96,6 +96,7 @@
   min-width: 0;
   overflow: hidden;
   container-type: size;
+  mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 35%) 12%, black 36%);
   background: #0b0908;
 }
 
