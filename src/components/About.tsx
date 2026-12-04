@@ -1,5 +1,28 @@
 import styles from "./About.module.css";
 
+const memories = [
+  {
+    image: "cardapio/temakis-hd",
+    alt: "Temaki de salmão envolto em alga nori.",
+    caption: "Na palma da mão, a folha de nori ganha a forma de um temaki.",
+  },
+  {
+    image: "cardapio/jyo-salmao",
+    alt: "Jyo de salmão do cardápio da casa.",
+    caption: "No jyo, é a própria fatia de salmão que abraça o arroz.",
+  },
+  {
+    image: "cardapio/supremo",
+    alt: "Peças variadas do Combinado Supremo reunidas em uma bandeja.",
+    caption: "Peça por peça, montamos o Supremo. Cada um à mesa pode escolher por onde começar.",
+  },
+  {
+    image: "delivery-sushi",
+    alt: "Caixa de sushi ao lado da sacola de delivery.",
+    caption: "A última etapa acontece longe da nossa bancada, quando alguém abre a caixa em casa.",
+  },
+];
+
 export default function About() {
   return (
     <article id="arte" className={styles.profile} aria-labelledby="arte-title">
@@ -22,6 +45,17 @@ export default function About() {
         <p>Hoje, nossa cozinha chega às casas de Jacarezinho pelo delivery. O cuidado da bancada acompanha o pedido até a última etapa, quando acomodamos cada peça na caixa para a viagem.</p>
         <a className={styles.menu} href="/cardapio">Conheça o cardápio <span aria-hidden="true">→</span></a>
       </div>
+      <section className={styles.album} aria-labelledby="album-title">
+        <h2 id="album-title">Memórias da nossa cozinha</h2>
+        <div className={styles.photos}>
+          {memories.map(({ image, alt, caption }) => (
+            <figure key={image}>
+              <img src={`/images/${image}.webp`} alt={alt} loading="lazy" decoding="async" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }

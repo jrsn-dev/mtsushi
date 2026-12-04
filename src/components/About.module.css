@@ -50,3 +50,50 @@
   .profile { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "photo" "bio"; }
   .portrait { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 55%; }
 }
+
+.album {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(1.75rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--edge);
+}
+
+.album h2 {
+  margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(1.8rem, 3.4vw, 3.4rem);
+  text-wrap: balance;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.photos figure { margin: 0; }
+
+.photos figure:nth-child(even) { padding-top: clamp(1rem, 4vw, 4rem); }
+
+.photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  background: var(--panel);
+}
+
+.photos figcaption {
+  max-width: 46ch;
+  margin-top: .85rem;
+  padding-inline-start: .85rem;
+  border-inline-start: 2px solid var(--accent);
+  color: var(--muted);
+  font: italic 1.05rem/1.5 Georgia, serif;
+}
+
+@media (max-width: 760px) {
+  .photos { grid-template-columns: minmax(0, 1fr); }
+  .photos figure:nth-child(even) { padding-top: 0; }
+}
