@@ -95,34 +95,22 @@
   grid-row: 1;
   min-width: 0;
   overflow: hidden;
-  container-type: size;
-  mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 35%) 12%, black 36%);
-  background: #0b0908;
+  mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 45%) 10%, black 27%);
 }
 
-.artwork {
+.scene {
   position: absolute;
-  top: 50%;
-  right: 0;
-  width: max(170%, 228.83cqh);
-  transform: translateY(-50%);
-}
-
-.scene { display: block; width: 100%; height: auto; }
-
-.bagLogo {
-  position: absolute;
-  top: 41%;
-  left: 69.1%;
-  width: 13%;
-  height: auto;
-  transform: translate(-50%, -50%) skewY(-2deg) rotate(-1deg);
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 64%;
 }
 
 @media (max-width: 720px) {
   .section { grid-template-columns: minmax(0, 1fr); }
-  .art { grid-column: 1; height: clamp(112px, 30vw, 176px); }
-  .artwork { right: auto; left: 50%; width: max(115%, 228.83cqh); transform: translate(-66%, -50%); }
+  .art { grid-column: 1; height: clamp(190px, 54vw, 310px); }
   .title { text-wrap: pretty; }
   .order { display: flex; width: 100%; }
 }

@@ -6,10 +6,7 @@ export default function Delivery() {
   return (
     <section className={styles.section} id="delivery" aria-labelledby="delivery-title">
       <div className={styles.art} aria-hidden="true">
-        <div className={styles.artwork}>
-          <img className={styles.scene} src="/images/delivery-editorial.webp" alt="" width={1897} height={829} loading="lazy" decoding="async" />
-          <img className={styles.bagLogo} src="/images/mt-sushi-logo-stacked-static.svg" alt="" width={1084} height={600} loading="lazy" decoding="async" />
-        </div>
+        <img className={styles.scene} src="/images/delivery-sushi.webp" alt="" width={1374} height={1145} loading="lazy" decoding="async" />
       </div>
 
       <div className={styles.content}>
